@@ -1,5 +1,10 @@
 # fileledger
 
+[![crates.io](https://img.shields.io/crates/v/fileledger.svg)](https://crates.io/crates/fileledger)
+[![docs.rs](https://docs.rs/fileledger/badge.svg)](https://docs.rs/fileledger)
+[![CI](https://github.com/Dastagirireddy/fileledger/actions/workflows/ci.yml/badge.svg)](https://github.com/Dastagirireddy/fileledger/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Content-addressed file indexing, hashing, read tracking, search, and symbol outlines.
 
 `fileledger` keeps a ledger of files keyed by path and content hash. It can scan a
