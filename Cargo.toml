@@ -1,14 +1,14 @@
 [package]
 name = "fileledger"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 rust-version = "1.85"
-description = "Content-addressed file indexing, hashing, read tracking, search, and symbol outlines"
+description = "Content-addressed file indexing, hashing, read tracking, search, and symbol outlines for code and agent tools"
 license = "MIT"
 readme = "README.md"
 documentation = "https://docs.rs/fileledger"
 repository = "https://github.com/Dastagirireddy/fileledger"
-keywords = ["file", "index", "hash", "ledger", "search"]
+keywords = ["file", "index", "hash", "agent", "search"]
 categories = ["filesystem", "data-structures", "text-processing"]
 
 [features]

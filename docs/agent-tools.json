@@ -1,0 +1,90 @@
+{
+  "tools": [
+    {
+      "name": "fileledger_scan",
+      "description": "Re-scan the workspace and rebuild the file ledger.",
+      "method": "POST",
+      "path": "/reset",
+      "input_schema": { "type": "object", "properties": {}, "required": [] }
+    },
+    {
+      "name": "fileledger_files",
+      "description": "List indexed files with their content hashes, sizes, and line counts.",
+      "method": "GET",
+      "path": "/files",
+      "input_schema": { "type": "object", "properties": {}, "required": [] }
+    },
+    {
+      "name": "fileledger_search",
+      "description": "Search indexed text files for a substring and return matching paths, lines, and snippets.",
+      "method": "POST",
+      "path": "/search",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string" },
+          "max_hits": { "type": "integer", "minimum": 1, "maximum": 200 }
+        },
+        "required": ["query"]
+      }
+    },
+    {
+      "name": "fileledger_read_lines",
+      "description": "Read 1-based inclusive lines. Repeated reads of an unchanged file range in the same session return a stub with the hash instead of duplicate content.",
+      "method": "POST",
+      "path": "/read_lines",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "session_id": { "type": "string" },
+          "path": { "type": "string", "description": "Workspace-relative path" },
+          "start": { "type": "integer", "minimum": 1 },
+          "end": { "type": "integer", "minimum": 1 }
+        },
+        "required": ["session_id", "path"]
+      }
+    },
+    {
+      "name": "fileledger_outline",
+      "description": "Return symbol spans (functions, classes, routes, etc.) for a file.",
+      "method": "POST",
+      "path": "/outline",
+      "input_schema": {
+        "type": "object",
+        "properties": { "path": { "type": "string" } },
+        "required": ["path"]
+      }
+    },
+    {
+      "name": "fileledger_patch_file",
+      "description": "Replace a unique old_str with new_str, writing atomically and returning the new hash.",
+      "method": "POST",
+      "path": "/patch_file",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "session_id": { "type": "string" },
+          "path": { "type": "string" },
+          "old_str": { "type": "string" },
+          "new_str": { "type": "string" }
+        },
+        "required": ["path", "old_str", "new_str"]
+      }
+    },
+    {
+      "name": "fileledger_write_file",
+      "description": "Write full file content atomically and return the new hash and line count.",
+      "method": "POST",
+      "path": "/write_file",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "session_id": { "type": "string" },
+          "path": { "type": "string" },
+          "content": { "type": "string" }
+        },
+        "required": ["path", "content"]
+      }
+    }
+  ]
+}

@@ -61,6 +61,22 @@ let mut symbols = SymbolRegistry::new();
 // symbols.register(&["py"], Arc::new(MyPythonExtractor));
 ```
 
+## Examples
+
+Runnable examples live in [`examples/`](examples):
+
+```bash
+cargo run --example basic -- /path/to/workspace
+cargo run --example in_memory
+```
+
+- `basic.rs` — scan a directory, list records, search, read lines, outline.
+- `in_memory.rs` — implement a custom `FileStore` and run without touching disk.
+
+For agent integrations, [`docs/agent-tools.json`](docs/agent-tools.json) contains
+tool-schema definitions for the HTTP endpoints exposed by `workspace-runtime`
+(scan, files, search, read_lines, outline, patch_file, write_file).
+
 ## API overview
 
 ### Modules
