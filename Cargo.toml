@@ -1,6 +1,6 @@
 [package]
 name = "fileledger"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2024"
 rust-version = "1.85"
 description = "Content-addressed file indexing, hashing, read tracking, search, and symbol outlines"

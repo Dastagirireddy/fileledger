@@ -249,7 +249,7 @@ writes via a temporary file plus rename.
 
 ```toml
 [dependencies]
-fileledger = { version = "0.1", default-features = false }
+fileledger = { version = "1.0", default-features = false }
 ```
 
 Without `os-store`, construct runtimes with
