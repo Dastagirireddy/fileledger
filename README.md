@@ -255,6 +255,17 @@ fileledger = { version = "1.0", default-features = false }
 Without `os-store`, construct runtimes with
 `Runtime::with_parts(Config::new(root), store, hasher)`.
 
+## Releasing
+
+Version bumps are released automatically on pushes to `main`:
+
+1. Update `version` in `Cargo.toml`.
+2. Commit and push to `main`.
+
+GitHub Actions runs the tests, publishes to crates.io (requires the
+`CARGO_REGISTRY_TOKEN` repository secret), and creates the matching `vX.Y.Z` tag
+and GitHub Release. If the tag already exists, the release job skips.
+
 ## License
 
 MIT
