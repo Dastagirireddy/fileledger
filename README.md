@@ -23,6 +23,7 @@ registry. Storage is injected through the `FileStore` trait.
 - Parallel substring search over text files with snippets and hit limits
 - Pluggable symbol outline extraction (optional built-in JS/TS and Rust extractors)
 - `os-store` feature (default) providing `OsFileStore` backed by the local filesystem
+- `watch` feature providing a debounced filesystem watcher that reindexes changes
 
 ## Quick start
 
@@ -89,6 +90,7 @@ tool-schema definitions for the HTTP endpoints exposed by `workspace-runtime`
 - `engine` — `Runtime`, operation traits, response/error types.
 - `search` — `SearchHit`, `SearchResponse`, and `search_files(...)`.
 - `symbols` — `SymbolSpan`, `SymbolExtractor`, built-in extractors, `SymbolRegistry`.
+- `watcher` (feature `watch`) — `watch(runtime, on_change)` and `WatchGuard`.
 
 ### `Config`
 
@@ -239,6 +241,32 @@ writes via a temporary file plus rename.
   - `register(extensions, Arc<dyn SymbolExtractor>)` — map extensions to extractor.
   - `extractor_for(path)`, `extract(path, text)`.
 
+### `Watcher` (`watcher`, feature `watch`)
+
+```rust
+use std::sync::Arc;
+use fileledger::engine::Runtime;
+use fileledger::watcher::watch;
+
+let runtime = Arc::new(Runtime::new("/path/to/workspace"));
+runtime.scan();
+let _guard = watch(runtime.clone(), |runtime, changed_paths| {
+    // Called after a debounced batch changed at least one record.
+    println!("{} paths changed, {} files indexed", changed_paths.len(), runtime.stats().files);
+})?;
+```
+
+- `watch(runtime, on_change) -> notify::Result<WatchGuard>` recursively watches
+  `runtime.root()` with a 150 ms debounce, calls `reindex_paths` for
+  create/modify/delete events, then invokes `on_change` if a batch changed the
+  ledger.
+- Keep the returned `WatchGuard` alive; dropping it stops watching.
+
+```toml
+[dependencies]
+fileledger = { version = "1.1", features = ["watch"] }
+```
+
 ### Response types
 
 - `ReadResponse::Lines { path, hash, start, end, line_count, content }`
@@ -270,7 +298,14 @@ writes via a temporary file plus rename.
 
 ```toml
 [dependencies]
-fileledger = { version = "1.0", default-features = false }
+fileledger = { version = "1.1", default-features = false }
+```
+
+- `watch`: enables `notify` and `fileledger::watcher::watch`:
+
+```toml
+[dependencies]
+fileledger = { version = "1.1", features = ["watch"] }
 ```
 
 Without `os-store`, construct runtimes with

@@ -33,6 +33,8 @@
 //! - `os-store` (default): enables [`store::OsFileStore`], backed by the local
 //!   filesystem and `walkdir`. Disable default features to use only in-memory or
 //!   custom [`store::FileStore`] implementations.
+//! - `watch`: enables `watcher::watch`, a debounced filesystem watcher that
+//!   applies changes through [`engine::Runtime::reindex_paths`]. Requires `notify`.
 
 pub mod config;
 pub mod engine;
@@ -42,3 +44,5 @@ pub mod scanner;
 pub mod search;
 pub mod store;
 pub mod symbols;
+#[cfg(feature = "watch")]
+pub mod watcher;
