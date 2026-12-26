@@ -1,0 +1,25 @@
+[package]
+name = "fileledger"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Content-addressed file indexing, hashing, read tracking, search, and symbol outlines"
+license = "MIT"
+readme = "README.md"
+documentation = "https://docs.rs/fileledger"
+keywords = ["file", "index", "hash", "ledger", "search"]
+categories = ["filesystem", "data-structures", "text-processing"]
+
+[features]
+default = ["os-store"]
+os-store = ["dep:walkdir"]
+
+[dependencies]
+blake3 = "1"
+parking_lot = "0.12"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+walkdir = { version = "2", optional = true }
+
+[dev-dependencies]
+tempfile = "3"
